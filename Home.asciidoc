@@ -1,0 +1,28 @@
+Welcome to the Rahul-EEP wiki!
+
+
+@Path("createEmp")
+	@POST
+	@Produces({ MediaType.APPLICATION_JSON })
+	@Consumes({ MediaType.APPLICATION_JSON })
+	public Response createEmp(String emp) {
+		try {
+			CreateEmp create = new CreateEmp();
+
+			Emp ee = mapper.readValue(emp, Emp.class);
+			
+			// stry.addstory(stry.storybook, stry.getStorytext());
+			String success = create.execute(ee);
+			String storyJSON = mapper.writeValueAsString(ee);
+			if (success=="1") {
+				return Response.status(201).entity(storyJSON).build();
+			} else
+				return Response.status(500).entity("").build();
+		} catch (Exception e) {
+			return Response.status(500).entity(e.toString()).build();
+		}
+		
+	}
+	
+
+
